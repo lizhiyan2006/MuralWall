@@ -155,3 +155,8 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# OS / local test artifacts
+.DS_Store
+Thumbs.db
+test-downloads/

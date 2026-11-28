@@ -1,0 +1,15 @@
+{
+  "name": "mural-wallpaper-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MURAL - multi-display wallpaper composition and crop studio",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "test": "node --test test/geometry.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090a0c" />
+  <meta name="mural-runtime" content="local" />
+  <title>幕界 MURAL · 多屏壁纸工作室</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-screens" viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="9" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="15.5" y="9" width="6" height="10" rx="1.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0 5-5m-5 5-5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.5 7"/><path d="M12 3.5v2M20.5 12h-2M12 20.5v-2M3.5 12h2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 5.9A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.2 3.1M6.2 7.2A16.5 16.5 0 0 0 2.5 12S6 18.5 12 18.5c1.4 0 2.7-.3 3.8-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 2-2 5 5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M14 4v4M4 12h3M11 12h9M9 10v4M4 18h11M19 18h1M17 16v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17.5v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 6.8"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.1"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.1M9 10h.1M12 10h.1M15 10h.1M18 10h.1M6 14h.1M18 14h.1M9 14h6"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 8v5h-5"/><path d="M20 13a8 8 0 1 1-2.3-7.1L20 8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <div class="brand-text">
+          <strong>幕界 <em>MURAL</em></strong>
+          <span>多屏壁纸工作室</span>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="画布操作模式">
+        <button class="mode-btn is-active" data-mode="layout" type="button" title="布局模式 (V)：拖动屏幕">
+          <svg class="icon"><use href="#i-grid"/></svg>
+          <span>布局</span>
+          <kbd>V</kbd>
+        </button>
+        <button class="mode-btn" data-mode="compose" type="button" title="构图模式 (C)：拖动壁纸">
+          <svg class="icon"><use href="#i-image"/></svg>
+          <span>构图</span>
+          <kbd>C</kbd>
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <span id="saveState" class="save-state"><i></i> 本地已保存</span>
+        <button id="detectBtn" class="btn btn-ghost" type="button" title="读取当前电脑连接屏幕的参数">
+          <svg class="icon"><use href="#i-radar"/></svg>
+          <span>读取屏幕</span>
+        </button>
+        <button id="importBtn" class="btn btn-ghost" type="button" title="导入壁纸 (Ctrl+O)">
+          <svg class="icon"><use href="#i-upload"/></svg>
+          <span>导入壁纸</span>
+        </button>
+        <button id="exportBtn" class="btn btn-primary" type="button" title="导出壁纸 (Ctrl+E)">
+          <svg class="icon"><use href="#i-download"/></svg>
+          <span>导出</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-panel" aria-label="屏幕列表">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">DISPLAYS</span>
+            <h2>屏幕组合 <span id="screenCount" class="count">0</span></h2>
+          </div>
+          <button id="addScreenBtn" class="icon-btn filled" type="button" title="添加屏幕" aria-label="添加屏幕">
+            <svg class="icon"><use href="#i-plus"/></svg>
+          </button>
+        </div>
+
+        <div id="screenList" class="screen-list" role="list"></div>
+
+        <button id="addScreenWide" class="add-screen-wide" type="button">
+          <svg class="icon"><use href="#i-plus"/></svg>
+          添加一块屏幕
+          <span>自由设置尺寸与比例</span>
+        </button>
+
+        <div class="left-foot">
+          <div class="project-stat">
+            <span>画布范围</span>
+            <strong id="statCanvas">—</strong>
+          </div>
+          <div class="project-stat">
+            <span>输出像素</span>
+            <strong id="statOutput">—</strong>
+          </div>
+          <div class="project-stat small">
+            <span>当前质量</span>
+            <strong id="statQuality">100% · PNG</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section id="stage" class="stage" aria-label="壁纸布局画布">
+        <canvas id="stageCanvas"></canvas>
+
+        <div class="stage-top">
+          <div class="stage-chip" id="stageBounds">
+            <svg class="icon"><use href="#i-grid"/></svg>
+            <span>画布 —</span>
+          </div>
+          <div class="stage-top-actions">
+            <button id="contextBtn" class="glass-btn is-active" type="button" title="显示/隐藏屏幕外的壁纸画面">
+              <svg class="icon"><use href="#i-layers"/></svg>
+              <span>周边画面</span>
+            </button>
+            <button id="previewBtn" class="glass-btn" type="button" title="纯净效果预览">
+              <svg class="icon"><use href="#i-eye"/></svg>
+              <span>效果预览</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="emptyBanner" class="empty-banner" hidden>
+          <div class="empty-icon"><svg class="icon"><use href="#i-image"/></svg></div>
+          <div>
+            <strong>先放一张壁纸</strong>
+            <span>拖入图片，或选择本机文件开始构图</span>
+          </div>
+          <button id="emptyUploadBtn" class="btn btn-primary btn-sm" type="button">选择图片</button>
+          <button id="demoBtn" class="text-btn" type="button">试用示例壁纸</button>
+        </div>
+
+        <div class="stage-hint" id="stageHint">
+          <svg class="icon"><use href="#i-keyboard"/></svg>
+          <span>拖动屏幕摆位 · 滚轮缩放画布 · 空格拖动画布</span>
+        </div>
+
+        <div class="zoom-bar">
+          <button id="zoomOutBtn" class="zoom-btn" type="button" aria-label="缩小"><svg class="icon"><use href="#i-minus"/></svg></button>
+          <button id="zoomLabel" class="zoom-value" type="button" title="恢复到适合窗口">—</button>
+          <button id="zoomInBtn" class="zoom-btn" type="button" aria-label="放大"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <span class="zoom-divider"></span>
+          <button id="fitBtn" class="zoom-btn wide" type="button" aria-label="适合窗口" title="适合窗口 (0)">
+            <svg class="icon"><use href="#i-fit"/></svg>
+          </button>
+        </div>
+
+        <div id="dragTip" class="drag-tip" hidden></div>
+
+        <div id="dropOverlay" class="drop-overlay" hidden>
+          <div>
+            <svg class="icon"><use href="#i-upload"/></svg>
+            <strong>松开以导入壁纸</strong>
+            <span>PNG · JPG · WebP · AVIF</span>
+          </div>
+        </div>
+
+        <div class="stage-corner" aria-hidden="true">MURAL / CANVAS</div>
+      </section>
+
+      <aside class="right-panel" aria-label="属性面板">
+        <div class="panel-tabs" role="tablist">
+          <button class="panel-tab is-active" data-tab="screen" role="tab" aria-selected="true" type="button">屏幕属性</button>
+          <button class="panel-tab" data-tab="image" role="tab" aria-selected="false" type="button">壁纸构图</button>
+        </div>
+        <div id="panelBody" class="panel-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden />
+
+  <dialog id="detectModal" class="modal">
+    <div class="modal-card detect-card">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">LOCAL DISPLAYS</span>
+          <h2>读取本机屏幕</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close="detectModal" aria-label="关闭">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="detect-note">
+        <svg class="icon"><use href="#i-monitor"/></svg>
+        <p><strong>只读取参数，不读取摆放位置。</strong>分辨率、尺寸、比例、刷新率会填入新屏幕；显示器在画布上的位置完全由你决定。</p>
+      </div>
+      <div id="detectBody" class="detect-body"></div>
+      <footer class="modal-foot">
+        <span id="detectStatus" class="modal-status">正在连接本机显示服务…</span>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close="detectModal">取消</button>
+          <button id="detectRefreshBtn" class="btn btn-ghost" type="button">
+            <svg class="icon"><use href="#i-refresh"/></svg>重新读取
+          </button>
+          <button id="detectImportBtn" class="btn btn-primary" type="button" disabled>导入所选屏幕</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="exportModal" class="modal">
+    <div class="modal-card export-card">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">RENDER &amp; EXPORT</span>
+          <h2>导出壁纸</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close="exportModal" aria-label="关闭">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="export-layout">
+        <div class="export-options">
+          <section class="export-section">
+            <div class="section-title"><span>文件格式</span><small>PNG 无损 · JPEG 通用 · WebP 轻量</small></div>
+            <div class="format-row" role="radiogroup" aria-label="文件格式">
+              <button class="format-card is-active" data-format="png" type="button" role="radio" aria-checked="true">
+                <strong>PNG</strong><span>无损细节</span>
+              </button>
+              <button class="format-card" data-format="jpeg" type="button" role="radio" aria-checked="false">
+                <strong>JPEG</strong><span>体积更小</span>
+              </button>
+              <button class="format-card" data-format="webp" type="button" role="radio" aria-checked="false">
+                <strong>WebP</strong><span>高压缩比</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="export-section">
+            <div class="section-title">
+              <span>图片质量</span>
+              <output id="qualityValue" class="quality-pill" for="qualityRange">100%</output>
+            </div>
+            <div class="quality-slider-wrap">
+              <input id="qualityRange" class="range" type="range" min="75" max="100" step="1" value="100" />
+              <div class="range-labels"><span>75% · 轻量</span><span>85%</span><span>100% · 原图裁切</span></div>
+            </div>
+            <p class="field-hint" id="qualityHint">100% 保持 1 源像素 = 1 输出像素，按原图裁切，不做放大。</p>
+          </section>
+
+          <section class="export-section">
+            <div class="section-title"><span>导出范围</span><small>不同屏幕可分别设置壁纸</small></div>
+            <div class="scope-list" role="radiogroup" aria-label="导出范围">
+              <button class="scope-card is-active" data-scope="span" type="button" role="radio" aria-checked="true">
+                <span class="scope-icon"><svg class="icon"><use href="#i-monitor"/></svg></span>
+                <span><strong>整张全景</strong><small>一张覆盖全部屏幕，适合 Windows 跨越模式</small></span>
+                <span class="scope-check"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button class="scope-card" data-scope="screens" type="button" role="radio" aria-checked="false">
+                <span class="scope-icon"><svg class="icon"><use href="#i-screens"/></svg></span>
+                <span><strong>每屏一张</strong><small>按每块屏幕裁切独立图片，分别设置壁纸</small></span>
+                <span class="scope-check"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button class="scope-card" data-scope="both" type="button" role="radio" aria-checked="false">
+                <span class="scope-icon"><svg class="icon"><use href="#i-layers"/></svg></span>
+                <span><strong>全景 + 分屏</strong><small>打包为 ZIP，两种用法一次带走</small></span>
+                <span class="scope-check"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+            </div>
+          </section>
+
+          <section class="export-section compact">
+            <label class="field-label" for="filenamePrefix">文件名前缀</label>
+            <div class="text-input-wrap">
+              <input id="filenamePrefix" class="text-input" type="text" value="mural" maxlength="40" spellcheck="false" />
+              <span>.png</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="export-summary">
+          <div class="summary-preview">
+            <canvas id="exportMiniCanvas"></canvas>
+            <span class="summary-badge" id="summaryQuality">100%</span>
+          </div>
+          <div class="summary-copy">
+            <span class="eyebrow">OUTPUT</span>
+            <h3 id="summaryTitle">整张全景</h3>
+            <div class="summary-row"><span>画布尺寸</span><strong id="summaryCanvas">—</strong></div>
+            <div class="summary-row"><span>图片数量</span><strong id="summaryCount">1 张</strong></div>
+            <div class="summary-row"><span>预计像素</span><strong id="summaryPixels">—</strong></div>
+            <div class="summary-note" id="summaryNote">画布中的空白区域会使用背景色填充。</div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="modal-foot export-foot">
+        <div class="export-progress" id="exportProgress" hidden>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <span id="progressText">准备中…</span>
+        </div>
+        <span class="modal-status" id="exportStatus">导出过程完全在本机完成，图片不会上传。</span>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close="exportModal">取消</button>
+          <button id="exportConfirmBtn" class="btn btn-primary btn-export" type="button">
+            <svg class="icon"><use href="#i-download"/></svg>
+            导出壁纸
+          </button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="previewOverlay" class="preview-overlay" hidden>
+    <header class="preview-head">
+      <div class="preview-brand">
+        <span class="brand-mark small"><span></span><span></span><span></span></span>
+        <span>效果预览</span>
+        <small id="previewMeta">—</small>
+      </div>
+      <div class="preview-actions">
+        <button id="previewBorderBtn" class="glass-btn is-active" type="button">
+          <svg class="icon"><use href="#i-monitor"/></svg>屏幕边界
+        </button>
+        <button id="previewCloseBtn" class="glass-btn" type="button">
+          <svg class="icon"><use href="#i-close"/></svg>退出预览 <kbd>Esc</kbd>
+        </button>
+      </div>
+    </header>
+    <canvas id="previewCanvas"></canvas>
+    <footer class="preview-foot">
+      <span>屏幕外的深色区域在真实桌面上位于显示器之间，不会显示。</span>
+      <span id="previewQuality">—</span>
+    </footer>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
