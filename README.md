@@ -20,6 +20,35 @@
 
 建议使用 Chrome / Edge。所有图片处理均在本机浏览器内完成。
 
+## Windows 便携发布版
+
+如果不想要求使用者安装 Node.js，可以生成自带 Node 运行时的 Windows 便携包：
+
+```powershell
+npm run build:release
+```
+
+生成：
+
+```text
+dist/
+├─ MuralWall-v1.0.0-win-x64.zip
+├─ MuralWall-v1.0.0-win-x64.zip.sha256
+└─ RELEASE_NOTES.md
+```
+
+ZIP 包含：
+
+- `MuralWall.cmd`：双击启动；
+- `app/`：服务端与完整前端；
+- `runtime/node.exe`：内置 Node.js 运行时；
+- `README.txt`、`LICENSE`、`version.json`；
+- `runtime/LICENSE-node.txt`：Node.js 再分发许可。
+
+发布包无需安装 Node.js，解压后双击 `MuralWall.cmd` 即可使用完整本机版本（包括自动读取屏幕）。
+
+推送 `v*` 标签时，[release.yml](.github/workflows/release.yml) 会在 Windows Runner 上构建 ZIP，并创建 **draft GitHub Release**；确认后再手动发布。发布文案模板见 [RELEASE_NOTES.md](RELEASE_NOTES.md)。
+
 ## 功能
 
 ### 屏幕组合
@@ -116,9 +145,13 @@ MuralWall/
 │     ├─ exporter.js         全景与分屏裁切、ZIP 打包
 │     ├─ sample.js           内置示例壁纸生成
 │     └─ zip.js              无依赖 ZIP 写入
-├─ .github/workflows/pages.yml  GitHub Pages 自动部署
-├─ GITHUB-PAGES.md           托管说明与限制
-├─ test/geometry.test.js     计算与裁切单元测试
+├─ .github/workflows/pages.yml    GitHub Pages 自动部署
+├─ .github/workflows/release.yml  Windows 发布包工作流
+├─ scripts/build-release.ps1      便携发布包构建脚本
+├─ scripts/release/README-zh.txt  发布包使用说明模板
+├─ RELEASE_NOTES.md               发布说明模板
+├─ GITHUB-PAGES.md                托管说明与限制
+├─ test/geometry.test.js          计算与裁切单元测试
 └─ start-mural.cmd
 ```
 

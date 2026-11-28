@@ -251,7 +251,7 @@ async function listen(port, attempts = 0) {
       server.listen(port, HOST);
     });
     const url = `http://${HOST}:${port}`;
-    console.log(`\n  MURAL / 幕界  ${url}\n  Press Ctrl+C to stop.\n`);
+    console.log(`\n  MURAL  ${url}\n  Press Ctrl+C to stop.\n`);
     if (OPEN_BROWSER) openBrowser(url);
   } catch (error) {
     if (error.code === 'EADDRINUSE' && attempts < 12) {
