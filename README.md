@@ -1,4 +1,4 @@
-# -MURAL
+# MuralWall
 为多显示器壁纸裁切与预览制作的快捷工具
 <img width="1440" height="900" alt="screenshot-final" src="https://github.com/user-attachments/assets/91da05d6-30de-47e4-9e47-c70fc69f9a3a" />
 
